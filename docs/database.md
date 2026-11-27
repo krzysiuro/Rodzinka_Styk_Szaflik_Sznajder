@@ -14,6 +14,7 @@ erDiagram
     KATEGORIE_FILMOW ||--o{ FILMY_KATEGORIE : ""
     UZYTKOWNICY ||--o{ OCENY_FILMOW : ""
     FILMY ||--o{ OCENY_FILMOW : ""
+    SEANSE ||--o{ SZCZEGOLY_REZERWACJI : ""
 
     UZYTKOWNICY {
         bigint id PK
@@ -21,6 +22,7 @@ erDiagram
         varchar nazwisko
         varchar login UK
         varchar email UK
+        varchar haslo_hash
         date data_urodzenia
         varchar rola
     }
@@ -48,8 +50,8 @@ erDiagram
 
     OCENY_FILMOW {
         bigint id PK
-        bigint uzytkownik_id FK
-        bigint film_id FK
+        bigint uzytkownik_id FK,UK
+        bigint film_id FK,UK
         int ocena
         timestamp data_wystawienia
     }
@@ -68,7 +70,7 @@ erDiagram
         bigint sala_id FK
         timestamp data_rozpoczecia
         decimal cena_biletu
-        
+        int max_biletow_na_rezerwacje
     }
 
     REZERWACJE {
@@ -83,8 +85,9 @@ erDiagram
     SZCZEGOLY_REZERWACJI {
         bigint id PK
         bigint rezerwacja_id FK
-        int rzad
-        int numer_miejsca
+        bigint seans_id FK,UK
+        int rzad UK
+        int numer_miejsca UK
         varchar typ_biletu
         decimal cena_biletu
     }
@@ -102,6 +105,7 @@ erDiagram
 - `nazwisko` – nazwisko użytkownika
 - `login` – unikalna nazwa użytkownika w systemie
 - `email` – unikalny adres e-mail służący do kontaktu (dla klientów też do wysyłki potwierdzeń rezerwacji)
+- `haslo_hash` – zahashowane hasło użytkownika wykorzystywane podczas autentykacji
 - `data_urodzenia` – opcjonalna data urodzenia
 - `rola` – rola określająca uprawnienia w systemie
   
@@ -150,6 +154,7 @@ Przechowuje oceny filmów wystawiane przez zalogowanych użytkowników (ogranicz
 - `sala_id` (FK) – identyfikator sali, w której odbywa się seans
 - `data_rozpoczecia` – dokładna data i godzina rozpoczęcia seansu
 - `cena_biletu` – podstawowa cena biletu normalnego na dany seans
+- `max_biletow_na_rezerwacje` – maksymalna liczba biletów, jaką można zarezerwować w ramach jednego zamówienia na dany seans
   
 ### `sale` 
   <!-- identyfikacja sal, dane o pojemności -->
@@ -179,6 +184,7 @@ Przechowuje oceny filmów wystawiane przez zalogowanych użytkowników (ogranicz
 
 - `id` (PK) – unikalny identyfikator biletu
 - `rezerwacja_id` (FK) – identyfikator rezerwacji
+- `seans_id` (FK) – identyfikator seansu (zapewniający unikalność miejsca w ramach seansu na poziomie bazy danych)
 - `rzad` – numer zarezerwowanego rzędu w sali
 - `numer_miejsca` – numer zarezerwowanego fotela w danym rzędzie
 - `typ_biletu` – typ biletu (np. normalny,ulgowy,vip)

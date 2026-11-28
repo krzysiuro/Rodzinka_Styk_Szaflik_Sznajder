@@ -12,7 +12,7 @@ public class ReservationHistory {
     private Long id;
 
     @ManyToOne(optional = false)
-    @JoinColumn(name = "rezerwacja_id", nullable = false)
+    @JoinColumn(name = "reservation_id", nullable = false)
     private Reservation reservation;
 
     @Enumerated(EnumType.STRING)

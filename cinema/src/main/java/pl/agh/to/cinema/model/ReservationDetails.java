@@ -6,8 +6,8 @@ import java.math.BigDecimal;
 
 @Entity
 @Table(
-        name = "szczegoly_rezerwacji", // żeby nie dało się jednocześnie zarezerować
-        uniqueConstraints = @UniqueConstraint(columnNames = {"seans_id", "rzad", "numer_miejsca"})
+        name = "reservation_details", // żeby nie dało się jednocześnie zarezerwować
+        uniqueConstraints = @UniqueConstraint(columnNames = {"seans_id", "row", "seat_number"})
 )
 public class ReservationDetails {
 

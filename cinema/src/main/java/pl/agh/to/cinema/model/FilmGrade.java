@@ -7,8 +7,8 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(
-        name = "oceny_filmow",
-        uniqueConstraints = @UniqueConstraint(columnNames = {"uzytkownik_id", "film_id"})
+        name = "film_grade",
+        uniqueConstraints = @UniqueConstraint(columnNames = {"user_id", "film_id"})
 )
 public class FilmGrade {
 
@@ -17,7 +17,7 @@ public class FilmGrade {
     private Long id;
 
     @ManyToOne(optional = false)
-    @JoinColumn(name = "uzytkownik_id", nullable = false)
+    @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
     @ManyToOne(optional = false)

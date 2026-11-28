@@ -18,7 +18,7 @@ public class Seance {
     private Film film;
 
     @ManyToOne(optional = false)
-    @JoinColumn(name = "sala_id", nullable = false)
+    @JoinColumn(name = "room_id", nullable = false)
     private Room room;
 
     @Column(name = "startDate", nullable = false)

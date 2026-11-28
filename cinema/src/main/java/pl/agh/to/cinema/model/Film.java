@@ -37,7 +37,7 @@ public class Film {
     @JoinTable(
             name = "film_categories",
             joinColumns = @JoinColumn(name = "film_id"),
-            inverseJoinColumns = @JoinColumn(name = "kategoria_id")
+            inverseJoinColumns = @JoinColumn(name = "category_id")
     )
     private Set<FilmCategory> filmCategories = new HashSet<>();
 

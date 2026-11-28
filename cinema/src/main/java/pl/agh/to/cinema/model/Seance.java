@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "seanse")
-public class Seans {
+public class Seance {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,18 +21,18 @@ public class Seans {
     @JoinColumn(name = "sala_id", nullable = false)
     private Room room;
 
-    @Column(name = "data_rozpoczecia", nullable = false)
-    private LocalDateTime dataRozpoczecia;
+    @Column(name = "startDate", nullable = false)
+    private LocalDateTime startDate;
 
     @Positive
-    @Column(name = "cena_biletu", nullable = false, precision = 10, scale = 2)
-    private BigDecimal cenaBiletu;
+    @Column(name = "ticketCost", nullable = false, precision = 10, scale = 2)
+    private BigDecimal ticketCost;
 
     @Positive
-    @Column(name = "max_biletow_na_rezerwacje", nullable = false)
-    private Integer maxBiletowNaRezerwacje;
+    @Column(name = "max_ticket_reservation", nullable = false)
+    private Integer maxTicketReservation;
 
-    public Seans() {}
+    public Seance() {}
 
     // gettery i settery
     public Long getId() { return id; }
@@ -44,12 +44,12 @@ public class Seans {
     public Room getSala() { return room; }
     public void setSala(Room room) { this.room = room; }
 
-    public LocalDateTime getDataRozpoczecia() { return dataRozpoczecia; }
-    public void setDataRozpoczecia(LocalDateTime dataRozpoczecia) { this.dataRozpoczecia = dataRozpoczecia; }
+    public LocalDateTime getStartDate() { return startDate; }
+    public void setStartDate(LocalDateTime startDate) { this.startDate = startDate; }
 
-    public BigDecimal getCenaBiletu() { return cenaBiletu; }
-    public void setCenaBiletu(BigDecimal cenaBiletu) { this.cenaBiletu = cenaBiletu; }
+    public BigDecimal getTicketCost() { return ticketCost; }
+    public void setTicketCost(BigDecimal ticketCost) { this.ticketCost = ticketCost; }
 
-    public Integer getMaxBiletowNaRezerwacje() { return maxBiletowNaRezerwacje; }
-    public void setMaxBiletowNaRezerwacje(Integer maxBiletowNaRezerwacje) { this.maxBiletowNaRezerwacje = maxBiletowNaRezerwacje; }
+    public Integer getMaxTicketResrvation() { return maxTicketReservation; }
+    public void setMaxTicketResrvation(Integer maxTicketResrvation) { this.maxTicketReservation = maxTicketResrvation; }
 }

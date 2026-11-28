@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
         name = "oceny_filmow",
         uniqueConstraints = @UniqueConstraint(columnNames = {"uzytkownik_id", "film_id"})
 )
-public class OcenaFilmu {
+public class FilmGrade {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -18,7 +18,7 @@ public class OcenaFilmu {
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "uzytkownik_id", nullable = false)
-    private Uzytkownik uzytkownik;
+    private User user;
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "film_id", nullable = false)
@@ -27,26 +27,26 @@ public class OcenaFilmu {
     @Min(1)
     @Max(10)
     @Column(nullable = false)
-    private Integer ocena;
+    private Integer grade;
 
-    @Column(name = "data_wystawienia", nullable = false)
-    private LocalDateTime dataWystawienia = LocalDateTime.now();
+    @Column(name = "date_of_grade", nullable = false)
+    private LocalDateTime dateOfGrade = LocalDateTime.now();
 
-    public OcenaFilmu() {}
+    public FilmGrade() {}
 
     // gettery i settery
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
-    public Uzytkownik getUzytkownik() { return uzytkownik; }
-    public void setUzytkownik(Uzytkownik uzytkownik) { this.uzytkownik = uzytkownik; }
+    public User getUzytkownik() { return user; }
+    public void setUzytkownik(User user) { this.user = user; }
 
     public Film getFilm() { return film; }
     public void setFilm(Film film) { this.film = film; }
 
-    public Integer getOcena() { return ocena; }
-    public void setOcena(Integer ocena) { this.ocena = ocena; }
+    public Integer getGrade() { return grade; }
+    public void setGrade(Integer grade) { this.grade = grade; }
 
-    public LocalDateTime getDataWystawienia() { return dataWystawienia; }
-    public void setDataWystawienia(LocalDateTime dataWystawienia) { this.dataWystawienia = dataWystawienia; }
+    public LocalDateTime getDateOfGrade() { return dateOfGrade; }
+    public void setDateOfGrade(LocalDateTime dateOfGrade) { this.dateOfGrade = dateOfGrade; }
 }

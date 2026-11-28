@@ -8,7 +8,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Entity
-@Table(name = "filmy")
+@Table(name = "Film")
 public class Film {
 
     @Id
@@ -17,29 +17,29 @@ public class Film {
 
     @NotBlank
     @Column(nullable = false)
-    private String tytul;
+    private String title;
 
     @Column(columnDefinition = "TEXT")
-    private String opis;
+    private String description;
 
-    private String rezyser;
+    private String director;
 
-    @Column(name = "data_premiery")
-    private LocalDate dataPremiery;
+    @Column(name = "premier_data")
+    private LocalDate premierData;
 
-    @Column(name = "czas_trwania_min", nullable = false)
-    private Integer czasTrwaniaMin;
+    @Column(name = "time_of_play_min", nullable = false)
+    private Integer timeOfPlanMin;
 
-    @Column(name = "srednia_ocen", precision = 3, scale = 2)
-    private BigDecimal sredniaOcen;
+    @Column(name = "average_grade", precision = 3, scale = 2)
+    private BigDecimal averageGrade;
 
     @ManyToMany
     @JoinTable(
-            name = "filmy_kategorie",
+            name = "film_categories",
             joinColumns = @JoinColumn(name = "film_id"),
             inverseJoinColumns = @JoinColumn(name = "kategoria_id")
     )
-    private Set<KategoriaFilmu> kategorie = new HashSet<>();
+    private Set<FilmCategory> filmCategories = new HashSet<>();
 
     public Film() {}
 
@@ -47,24 +47,24 @@ public class Film {
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
-    public String getTytul() { return tytul; }
-    public void setTytul(String tytul) { this.tytul = tytul; }
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
 
-    public String getOpis() { return opis; }
-    public void setOpis(String opis) { this.opis = opis; }
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
 
-    public String getRezyser() { return rezyser; }
-    public void setRezyser(String rezyser) { this.rezyser = rezyser; }
+    public String getDirector() { return director; }
+    public void setDirector(String director) { this.director = director; }
 
-    public LocalDate getDataPremiery() { return dataPremiery; }
-    public void setDataPremiery(LocalDate dataPremiery) { this.dataPremiery = dataPremiery; }
+    public LocalDate getPremierData() { return premierData; }
+    public void setPremierData(LocalDate premierData) { this.premierData = premierData; }
 
-    public Integer getCzasTrwaniaMin() { return czasTrwaniaMin; }
-    public void setCzasTrwaniaMin(Integer czasTrwaniaMin) { this.czasTrwaniaMin = czasTrwaniaMin; }
+    public Integer getTimeOfPlanMin() { return timeOfPlanMin; }
+    public void setTimeOfPlanMin(Integer timeOfPlanMin) { this.timeOfPlanMin = timeOfPlanMin; }
 
-    public BigDecimal getSredniaOcen() { return sredniaOcen; }
-    public void setSredniaOcen(BigDecimal sredniaOcen) { this.sredniaOcen = sredniaOcen; }
+    public BigDecimal getAverageGrade() { return averageGrade; }
+    public void setAverageGrade(BigDecimal averageGrade) { this.averageGrade = averageGrade; }
 
-    public Set<KategoriaFilmu> getKategorie() { return kategorie; }
-    public void setKategorie(Set<KategoriaFilmu> kategorie) { this.kategorie = kategorie; }
+    public Set<FilmCategory> getFilmCategories() { return filmCategories; }
+    public void setFilmCategories(Set<FilmCategory> filmCategories) { this.filmCategories = filmCategories; }
 }

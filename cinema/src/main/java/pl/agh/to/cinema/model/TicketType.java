@@ -1,7 +1,7 @@
 package pl.agh.to.cinema.model;
 
-public enum TypBiletu {
-    NORMALNY,
-    ULGOWY,
+public enum TicketType {
+    NORMAL,
+    REDUCED,
     VIP
 }

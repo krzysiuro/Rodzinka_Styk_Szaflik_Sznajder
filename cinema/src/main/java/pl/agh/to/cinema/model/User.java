@@ -7,7 +7,7 @@ import java.time.LocalDate;
 
 @Entity
 @Table(name = "uzytkownicy")
-public class Uzytkownik {
+public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -15,11 +15,11 @@ public class Uzytkownik {
 
     @NotBlank
     @Column(nullable = false)
-    private String imie;
+    private String name;
 
     @NotBlank
     @Column(nullable = false)
-    private String nazwisko;
+    private String surname;
 
     @NotBlank
     @Column(nullable = false, unique = true)
@@ -31,27 +31,27 @@ public class Uzytkownik {
     private String email;
 
     @NotBlank
-    @Column(name = "haslo_hash", nullable = false)
-    private String hasloHash;
+    @Column(name = "password_hash", nullable = false)
+    private String passwordHash;
 
-    @Column(name = "data_urodzenia")
-    private LocalDate dataUrodzenia;
+    @Column(name = "date_of_birth")
+    private LocalDate dateOfBirth;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Roles roles;
 
-    public Uzytkownik() {}
+    public User() {}
 
     // gettery i settery
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
-    public String getImie() { return imie; }
-    public void setImie(String imie) { this.imie = imie; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
 
-    public String getNazwisko() { return nazwisko; }
-    public void setNazwisko(String nazwisko) { this.nazwisko = nazwisko; }
+    public String getSurname() { return surname; }
+    public void setSurname(String surname) { this.surname = surname; }
 
     public String getLogin() { return login; }
     public void setLogin(String login) { this.login = login; }
@@ -59,11 +59,11 @@ public class Uzytkownik {
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
 
-    public String getHasloHash() { return hasloHash; }
-    public void setHasloHash(String hasloHash) { this.hasloHash = hasloHash; }
+    public String getPasswordHash() { return passwordHash; }
+    public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
 
-    public LocalDate getDataUrodzenia() { return dataUrodzenia; }
-    public void setDataUrodzenia(LocalDate dataUrodzenia) { this.dataUrodzenia = dataUrodzenia; }
+    public LocalDate getDateOfBirth() { return dateOfBirth; }
+    public void setDateOfBirth(LocalDate dateOfBirth) { this.dateOfBirth = dateOfBirth; }
 
     public Roles getRola() { return roles; }
     public void setRola(Roles roles) { this.roles = roles; }

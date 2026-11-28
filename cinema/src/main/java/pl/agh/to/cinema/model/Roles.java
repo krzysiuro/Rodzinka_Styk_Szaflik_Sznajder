@@ -1,8 +1,8 @@
 package pl.agh.to.cinema.model;
 
-public enum Rola {
+public enum Roles {
     ADMIN,
-    KIEROWNIK,
-    PRACOWNIK,
-    KLIENT
+    MANAGER,
+    WORKER,
+    CLIENT
 }

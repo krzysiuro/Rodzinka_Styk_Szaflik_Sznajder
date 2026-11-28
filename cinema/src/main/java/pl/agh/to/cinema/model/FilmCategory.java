@@ -4,8 +4,8 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 
 @Entity
-@Table(name = "kategorie_filmow")
-public class KategoriaFilmu {
+@Table(name = "film_category")
+public class FilmCategory {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -13,20 +13,20 @@ public class KategoriaFilmu {
 
     @NotBlank
     @Column(nullable = false)
-    private String typ;
+    private String type;
 
     @NotBlank
     @Column(nullable = false)
-    private String nazwa;
+    private String name;
 
-    public KategoriaFilmu() {}
+    public FilmCategory() {}
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
-    public String getTyp() { return typ; }
-    public void setTyp(String typ) { this.typ = typ; }
+    public String getType() { return type; }
+    public void setType(String type) { this.type = type; }
 
-    public String getNazwa() { return nazwa; }
-    public void setNazwa(String nazwa) { this.nazwa = nazwa; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
 }

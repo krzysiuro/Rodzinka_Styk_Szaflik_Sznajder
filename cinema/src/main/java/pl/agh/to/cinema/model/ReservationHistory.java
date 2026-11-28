@@ -4,8 +4,8 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "historia_rezerwacji")
-public class HistoriaRezerwacji {
+@Table(name = "reservation-history")
+public class ReservationHistory {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -13,31 +13,31 @@ public class HistoriaRezerwacji {
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "rezerwacja_id", nullable = false)
-    private Rezerwacja rezerwacja;
+    private Reservation reservation;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private StatusRezerwacji status;
+    private ReservationStatus status;
 
-    @Column(name = "data_zmiany", nullable = false)
-    private LocalDateTime dataZmiany = LocalDateTime.now();
+    @Column(name = "date_of_change", nullable = false)
+    private LocalDateTime DateOfChange = LocalDateTime.now();
 
-    private String komentarz;
+    private String comment;
 
-    public HistoriaRezerwacji() {}
+    public ReservationHistory() {}
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
-    public Rezerwacja getRezerwacja() { return rezerwacja; }
-    public void setRezerwacja(Rezerwacja rezerwacja) { this.rezerwacja = rezerwacja; }
+    public Reservation getRezerwacja() { return reservation; }
+    public void setRezerwacja(Reservation reservation) { this.reservation = reservation; }
 
-    public StatusRezerwacji getStatus() { return status; }
-    public void setStatus(StatusRezerwacji status) { this.status = status; }
+    public ReservationStatus getStatus() { return status; }
+    public void setStatus(ReservationStatus status) { this.status = status; }
 
-    public LocalDateTime getDataZmiany() { return dataZmiany; }
-    public void setDataZmiany(LocalDateTime dataZmiany) { this.dataZmiany = dataZmiany; }
+    public LocalDateTime getDateOfChange() { return DateOfChange; }
+    public void setDateOfChange(LocalDateTime dateOfChange) { this.DateOfChange = dateOfChange; }
 
-    public String getKomentarz() { return komentarz; }
-    public void setKomentarz(String komentarz) { this.komentarz = komentarz; }
+    public String getComment() { return comment; }
+    public void setComment(String comment) { this.comment = comment; }
 }

@@ -9,7 +9,7 @@ import java.math.BigDecimal;
         name = "szczegoly_rezerwacji", // żeby nie dało się jednocześnie zarezerować
         uniqueConstraints = @UniqueConstraint(columnNames = {"seans_id", "rzad", "numer_miejsca"})
 )
-public class SzczegolyRezerwacji {
+public class ReservationDetails {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -28,17 +28,17 @@ public class SzczegolyRezerwacji {
     private Integer rzad;
 
     @Positive
-    @Column(name = "numer_miejsca", nullable = false)
-    private Integer numerMiejsca;
+    @Column(name = "seat_number", nullable = false)
+    private Integer seatNumber;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "typ_biletu", nullable = false)
+    @Column(name = "ticket_type", nullable = false)
     private TicketType ticketType;
 
-    @Column(name = "cena_biletu", nullable = false, precision = 10, scale = 2)
-    private BigDecimal cenaBiletu;
+    @Column(name = "ticket_cost", nullable = false, precision = 10, scale = 2)
+    private BigDecimal ticketCost;
 
-    public SzczegolyRezerwacji() {}
+    public ReservationDetails() {}
 
     // gettery i settery
 
@@ -54,12 +54,12 @@ public class SzczegolyRezerwacji {
     public Integer getRzad() { return rzad; }
     public void setRzad(Integer rzad) { this.rzad = rzad; }
 
-    public Integer getNumerMiejsca() { return numerMiejsca; }
-    public void setNumerMiejsca(Integer numerMiejsca) { this.numerMiejsca = numerMiejsca; }
+    public Integer getSeatNumber() { return seatNumber; }
+    public void setSeatNumber(Integer seatNumber) { this.seatNumber = seatNumber; }
 
     public TicketType getTypBiletu() { return ticketType; }
     public void setTypBiletu(TicketType ticketType) { this.ticketType = ticketType; }
 
-    public BigDecimal getCenaBiletu() { return cenaBiletu; }
-    public void setCenaBiletu(BigDecimal cenaBiletu) { this.cenaBiletu = cenaBiletu; }
+    public BigDecimal getTicketCost() { return ticketCost; }
+    public void setTicketCost(BigDecimal ticketCost) { this.ticketCost = ticketCost; }
 }

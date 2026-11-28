@@ -7,55 +7,55 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "rezerwacje")
-public class Rezerwacja {
+@Table(name = "reservation")
+public class Reservation {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @ManyToOne(optional = false)
-    @JoinColumn(name = "uzytkownik_id", nullable = false)
-    private Uzytkownik uzytkownik;
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 
     @ManyToOne(optional = false)
-    @JoinColumn(name = "seans_id", nullable = false)
-    private Seans seans;
+    @JoinColumn(name = "seance_id", nullable = false)
+    private Seance seance;
 
-    @Column(name = "data_rezerwacji", nullable = false)
-    private LocalDateTime dataRezerwacji = LocalDateTime.now();
+    @Column(name = "date_of_reservation", nullable = false)
+    private LocalDateTime dateOfReservation = LocalDateTime.now();
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private StatusRezerwacji status;
+    private ReservationStatus status;
 
-    @Column(name = "kwota_calkowita", nullable = false, precision = 10, scale = 2)
-    private BigDecimal kwotaCalkowita;
+    @Column(name = "total_cost", nullable = false, precision = 10, scale = 2)
+    private BigDecimal totalCost;
 
-    @OneToMany(mappedBy = "rezerwacja", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<SzczegolyRezerwacji> szczegoly = new ArrayList<>();
+    @OneToMany(mappedBy = "reservation", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ReservationDetails> details = new ArrayList<>();
 
-    public Rezerwacja() {}
+    public Reservation() {}
 
     // gettery i settery
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
-    public Uzytkownik getUzytkownik() { return uzytkownik; }
-    public void setUzytkownik(Uzytkownik uzytkownik) { this.uzytkownik = uzytkownik; }
+    public User getUzytkownik() { return user; }
+    public void setUzytkownik(User user) { this.user = user; }
 
-    public Seans getSeans() { return seans; }
-    public void setSeans(Seans seans) { this.seans = seans; }
+    public Seance getSeans() { return seance; }
+    public void setSeans(Seance seance) { this.seance = seance; }
 
-    public LocalDateTime getDataRezerwacji() { return dataRezerwacji; }
-    public void setDataRezerwacji(LocalDateTime dataRezerwacji) { this.dataRezerwacji = dataRezerwacji; }
+    public LocalDateTime getDateOfReservation() { return dateOfReservation; }
+    public void setDateOfReservation(LocalDateTime dateOfReservation) { this.dateOfReservation = dateOfReservation; }
 
-    public StatusRezerwacji getStatus() { return status; }
-    public void setStatus(StatusRezerwacji status) { this.status = status; }
+    public ReservationStatus getStatus() { return status; }
+    public void setStatus(ReservationStatus status) { this.status = status; }
 
-    public BigDecimal getKwotaCalkowita() { return kwotaCalkowita; }
-    public void setKwotaCalkowita(BigDecimal kwotaCalkowita) { this.kwotaCalkowita = kwotaCalkowita; }
+    public BigDecimal getTotalCost() { return totalCost; }
+    public void setTotalCost(BigDecimal totalCost) { this.totalCost = totalCost; }
 
-    public List<SzczegolyRezerwacji> getSzczegoly() { return szczegoly; }
-    public void setSzczegoly(List<SzczegolyRezerwacji> szczegoly) { this.szczegoly = szczegoly; }
+    public List<ReservationDetails> getDetails() { return details; }
+    public void setDetails(List<ReservationDetails> details) { this.details = details; }
 }

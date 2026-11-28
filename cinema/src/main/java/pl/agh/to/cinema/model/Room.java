@@ -6,7 +6,7 @@ import jakarta.validation.constraints.Positive;
 
 @Entity
 @Table(name = "sale")
-public class Sala {
+public class Room {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -14,34 +14,34 @@ public class Sala {
 
     @NotBlank
     @Column(nullable = false, unique = true)
-    private String nazwa;
+    private String name;
 
     @Positive
-    @Column(name = "liczba_rzedow", nullable = false)
-    private Integer liczbaRzedow;
+    @Column(name = "number_of_rows", nullable = false)
+    private Integer numberOfRows;
 
     @Positive
-    @Column(name = "miejsca_w_rzedzie", nullable = false)
-    private Integer miejscaWRzedzie;
+    @Column(name = "numberInARow", nullable = false)
+    private Integer numbersInARow;
 
-    @Column(name = "typ_sali", nullable = false)
-    private String typSali;
+    @Column(name = "type_of_room", nullable = false)
+    private String TypeOfRoom;
 
-    public Sala() {}
+    public Room() {}
 
     // settery i gettery
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
-    public String getNazwa() { return nazwa; }
-    public void setNazwa(String nazwa) { this.nazwa = nazwa; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
 
-    public Integer getLiczbaRzedow() { return liczbaRzedow; }
-    public void setLiczbaRzedow(Integer liczbaRzedow) { this.liczbaRzedow = liczbaRzedow; }
+    public Integer getNumberOfRows() { return numberOfRows; }
+    public void setNumberOfRows(Integer numberOfRows) { this.numberOfRows = numberOfRows; }
 
-    public Integer getMiejscaWRzedzie() { return miejscaWRzedzie; }
-    public void setMiejscaWRzedzie(Integer miejscaWRzedzie) { this.miejscaWRzedzie = miejscaWRzedzie; }
+    public Integer getMiejscaWRzedzie() { return numbersInARow; }
+    public void setMiejscaWRzedzie(Integer miejscaWRzedzie) { this.numbersInARow = miejscaWRzedzie; }
 
-    public String getTypSali() { return typSali; }
-    public void setTypSali(String typSali) { this.typSali = typSali; }
+    public String getTypeOfRoom() { return TypeOfRoom; }
+    public void setTypeOfRoom(String typeOfRoom) { this.TypeOfRoom = typeOfRoom; }
 }

@@ -29,8 +29,8 @@ public class ReservationHistory {
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
-    public Reservation getRezerwacja() { return reservation; }
-    public void setRezerwacja(Reservation reservation) { this.reservation = reservation; }
+    public Reservation getReservation() { return reservation; }
+    public void setReservation(Reservation reservation) { this.reservation = reservation; }
 
     public ReservationStatus getStatus() { return status; }
     public void setStatus(ReservationStatus status) { this.status = status; }

@@ -50,6 +50,6 @@ public class Seance {
     public BigDecimal getTicketCost() { return ticketCost; }
     public void setTicketCost(BigDecimal ticketCost) { this.ticketCost = ticketCost; }
 
-    public Integer getMaxTicketResrvation() { return maxTicketReservation; }
-    public void setMaxTicketResrvation(Integer maxTicketResrvation) { this.maxTicketReservation = maxTicketResrvation; }
+    public Integer getMaxTicketReservation() { return maxTicketReservation; }
+    public void setMaxTicketReservation(Integer maxTicketReservation) { this.maxTicketReservation = maxTicketReservation; }
 }

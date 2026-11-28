@@ -25,7 +25,7 @@ public class ReservationDetails {
 
     @Positive
     @Column(nullable = false)
-    private Integer rzad;
+    private Integer row;
 
     @Positive
     @Column(name = "seat_number", nullable = false)
@@ -51,14 +51,14 @@ public class ReservationDetails {
     public Seance getSeans() { return seance; }
     public void setSeans(Seance seance) { this.seance = seance; }
 
-    public Integer getRzad() { return rzad; }
-    public void setRzad(Integer rzad) { this.rzad = rzad; }
+    public Integer getRow() { return row; }
+    public void setRow(Integer row) { this.row = row; }
 
     public Integer getSeatNumber() { return seatNumber; }
     public void setSeatNumber(Integer seatNumber) { this.seatNumber = seatNumber; }
 
-    public TicketType getTypBiletu() { return ticketType; }
-    public void setTypBiletu(TicketType ticketType) { this.ticketType = ticketType; }
+    public TicketType getTicketType() { return ticketType; }
+    public void setTicketType(TicketType ticketType) { this.ticketType = ticketType; }
 
     public BigDecimal getTicketCost() { return ticketCost; }
     public void setTicketCost(BigDecimal ticketCost) { this.ticketCost = ticketCost; }

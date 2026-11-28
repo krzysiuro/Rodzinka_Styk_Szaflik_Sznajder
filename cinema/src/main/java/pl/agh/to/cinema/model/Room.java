@@ -39,8 +39,8 @@ public class Room {
     public Integer getNumberOfRows() { return numberOfRows; }
     public void setNumberOfRows(Integer numberOfRows) { this.numberOfRows = numberOfRows; }
 
-    public Integer getMiejscaWRzedzie() { return numbersInARow; }
-    public void setMiejscaWRzedzie(Integer miejscaWRzedzie) { this.numbersInARow = miejscaWRzedzie; }
+    public Integer getNumbersInARow() { return numbersInARow; }
+    public void setNumbersInARow(Integer numbersInARow) { this.numbersInARow = numbersInARow; }
 
     public String getTypeOfRoom() { return TypeOfRoom; }
     public void setTypeOfRoom(String typeOfRoom) { this.TypeOfRoom = typeOfRoom; }

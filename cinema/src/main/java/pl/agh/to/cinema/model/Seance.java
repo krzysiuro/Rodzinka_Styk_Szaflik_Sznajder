@@ -19,7 +19,7 @@ public class Seans {
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "sala_id", nullable = false)
-    private Sala sala;
+    private Room room;
 
     @Column(name = "data_rozpoczecia", nullable = false)
     private LocalDateTime dataRozpoczecia;
@@ -41,8 +41,8 @@ public class Seans {
     public Film getFilm() { return film; }
     public void setFilm(Film film) { this.film = film; }
 
-    public Sala getSala() { return sala; }
-    public void setSala(Sala sala) { this.sala = sala; }
+    public Room getSala() { return room; }
+    public void setSala(Room room) { this.room = room; }
 
     public LocalDateTime getDataRozpoczecia() { return dataRozpoczecia; }
     public void setDataRozpoczecia(LocalDateTime dataRozpoczecia) { this.dataRozpoczecia = dataRozpoczecia; }

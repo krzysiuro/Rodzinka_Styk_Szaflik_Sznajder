@@ -39,7 +39,7 @@ public class Uzytkownik {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private Rola rola;
+    private Roles roles;
 
     public Uzytkownik() {}
 
@@ -65,6 +65,6 @@ public class Uzytkownik {
     public LocalDate getDataUrodzenia() { return dataUrodzenia; }
     public void setDataUrodzenia(LocalDate dataUrodzenia) { this.dataUrodzenia = dataUrodzenia; }
 
-    public Rola getRola() { return rola; }
-    public void setRola(Rola rola) { this.rola = rola; }
+    public Roles getRola() { return roles; }
+    public void setRola(Roles roles) { this.roles = roles; }
 }

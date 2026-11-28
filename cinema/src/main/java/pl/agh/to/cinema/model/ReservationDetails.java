@@ -17,11 +17,11 @@ public class SzczegolyRezerwacji {
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "rezerwacja_id", nullable = false)
-    private Rezerwacja rezerwacja;
+    private Reservation reservation;
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "seans_id", nullable = false)
-    private Seans seans;
+    private Seance seance;
 
     @Positive
     @Column(nullable = false)
@@ -33,7 +33,7 @@ public class SzczegolyRezerwacji {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "typ_biletu", nullable = false)
-    private TypBiletu typBiletu;
+    private TicketType ticketType;
 
     @Column(name = "cena_biletu", nullable = false, precision = 10, scale = 2)
     private BigDecimal cenaBiletu;
@@ -45,11 +45,11 @@ public class SzczegolyRezerwacji {
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
-    public Rezerwacja getRezerwacja() { return rezerwacja; }
-    public void setRezerwacja(Rezerwacja rezerwacja) { this.rezerwacja = rezerwacja; }
+    public Reservation getRezerwacja() { return reservation; }
+    public void setRezerwacja(Reservation reservation) { this.reservation = reservation; }
 
-    public Seans getSeans() { return seans; }
-    public void setSeans(Seans seans) { this.seans = seans; }
+    public Seance getSeans() { return seance; }
+    public void setSeans(Seance seance) { this.seance = seance; }
 
     public Integer getRzad() { return rzad; }
     public void setRzad(Integer rzad) { this.rzad = rzad; }
@@ -57,8 +57,8 @@ public class SzczegolyRezerwacji {
     public Integer getNumerMiejsca() { return numerMiejsca; }
     public void setNumerMiejsca(Integer numerMiejsca) { this.numerMiejsca = numerMiejsca; }
 
-    public TypBiletu getTypBiletu() { return typBiletu; }
-    public void setTypBiletu(TypBiletu typBiletu) { this.typBiletu = typBiletu; }
+    public TicketType getTypBiletu() { return ticketType; }
+    public void setTypBiletu(TicketType ticketType) { this.ticketType = ticketType; }
 
     public BigDecimal getCenaBiletu() { return cenaBiletu; }
     public void setCenaBiletu(BigDecimal cenaBiletu) { this.cenaBiletu = cenaBiletu; }

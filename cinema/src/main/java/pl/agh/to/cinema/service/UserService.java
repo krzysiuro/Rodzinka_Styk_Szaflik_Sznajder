@@ -36,6 +36,26 @@ public class UserService {
         return userRepository.save(user);
     }
 
+
+    @Transactional
+    public User updateUser(long id, User updatedUser){
+        User excistingUser = userRepository.findById(id).orElseThrow(() -> new RuntimeException("User not found"));
+
+        excistingUser.setLogin(updatedUser.getLogin());
+        excistingUser.setPasswordHash(updatedUser.getPasswordHash());
+
+        return userRepository.save(excistingUser);
+    }
+
+    @Transactional
+    public void deleteUser(long id){
+        if (!userRepository.existsById(id)){
+            throw new RuntimeException("User not found");
+        }
+        userRepository.deleteById(id);
+
+    }
+
     public List<User> getAllUsers() {
         return userRepository.findAll();
     }

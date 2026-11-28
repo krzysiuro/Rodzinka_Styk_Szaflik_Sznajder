@@ -32,8 +32,14 @@ public class UserController {
     }
 
     @GetMapping("/login")
-    public User getUserBylogin(@RequestParam String login) {
+    public User getUserByLogin(@RequestParam String login) {
         return userService.getUserByLogin(login);
     }
+
+    @PutMapping("/{id}")
+    public User updateUser(@PathVariable long id, @RequestBody User user){ return userService.updateUser(id,user);}
+
+    @DeleteMapping("/{id}")
+    public void deleteUser(@PathVariable long id){userService.deleteUser(id);}
 
 }

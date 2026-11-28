@@ -6,7 +6,7 @@ import jakarta.validation.constraints.NotBlank;
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "user")
+@Table(name = "users")
 public class User {
 
     @Id
@@ -65,6 +65,6 @@ public class User {
     public LocalDate getDateOfBirth() { return dateOfBirth; }
     public void setDateOfBirth(LocalDate dateOfBirth) { this.dateOfBirth = dateOfBirth; }
 
-    public Roles getRola() { return roles; }
-    public void setRola(Roles roles) { this.roles = roles; }
+    public Roles getRole() { return roles; }
+    public void setRole(Roles roles) { this.roles = roles; }
 }

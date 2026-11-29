@@ -4,6 +4,9 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import java.time.LocalDate;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.UUID;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Table(name = "users")
@@ -32,6 +35,7 @@ public class User {
 
     @NotBlank
     @Column(name = "password_hash", nullable = false)
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String passwordHash;
 
     @Column(name = "date_of_birth")
@@ -41,7 +45,23 @@ public class User {
     @Column(nullable = false)
     private Roles roles;
 
+    @JsonIgnore
+    @Column(nullable = false)
+    private String securityStamp = UUID.randomUUID().toString();
+
+    @Version
+    @JsonIgnore
+    private Long version;
+
     public User() {}
+
+    public String getSecurityStamp() {
+        return securityStamp;
+    }
+
+    public void regenerateSecurityStamp() {
+        this.securityStamp = UUID.randomUUID().toString();
+    }
 
     // gettery i settery
     public Long getId() { return id; }

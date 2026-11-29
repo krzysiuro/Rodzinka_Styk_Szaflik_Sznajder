@@ -38,8 +38,8 @@ public class FilmGrade {
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
-    public User getUzytkownik() { return user; }
-    public void setUzytkownik(User user) { this.user = user; }
+    public User getUser() { return user; }
+    public void setUser(User user) { this.user = user; }
 
     public Film getFilm() { return film; }
     public void setFilm(Film film) { this.film = film; }

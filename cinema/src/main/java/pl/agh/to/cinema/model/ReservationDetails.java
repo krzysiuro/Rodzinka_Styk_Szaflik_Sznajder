@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 @Entity
 @Table(
         name = "reservation_details", // żeby nie dało się jednocześnie zarezerwować
-        uniqueConstraints = @UniqueConstraint(columnNames = {"seans_id", "row", "seat_number"})
+        uniqueConstraints = @UniqueConstraint(columnNames = {"seance_id", "row_number", "seat_number"})
 )
 public class ReservationDetails {
 
@@ -16,15 +16,15 @@ public class ReservationDetails {
     private Long id;
 
     @ManyToOne(optional = false)
-    @JoinColumn(name = "rezerwacja_id", nullable = false)
+    @JoinColumn(name = "reservation_id", nullable = false)
     private Reservation reservation;
 
     @ManyToOne(optional = false)
-    @JoinColumn(name = "seans_id", nullable = false)
+    @JoinColumn(name = "seance_id", nullable = false)
     private Seance seance;
 
     @Positive
-    @Column(nullable = false)
+    @Column(name = "row_number", nullable = false)
     private Integer row;
 
     @Positive
@@ -45,11 +45,11 @@ public class ReservationDetails {
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
-    public Reservation getRezerwacja() { return reservation; }
-    public void setRezerwacja(Reservation reservation) { this.reservation = reservation; }
+    public Reservation getReservation() { return reservation; }
+    public void setReservation(Reservation reservation) { this.reservation = reservation; }
 
-    public Seance getSeans() { return seance; }
-    public void setSeans(Seance seance) { this.seance = seance; }
+    public Seance getSeance() { return seance; }
+    public void setSeance(Seance seance) { this.seance = seance; }
 
     public Integer getRow() { return row; }
     public void setRow(Integer row) { this.row = row; }

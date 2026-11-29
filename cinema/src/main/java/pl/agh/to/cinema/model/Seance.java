@@ -6,7 +6,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "seanse")
+@Table(name = "seance")
 public class Seance {
 
     @Id
@@ -41,8 +41,8 @@ public class Seance {
     public Film getFilm() { return film; }
     public void setFilm(Film film) { this.film = film; }
 
-    public Room getSala() { return room; }
-    public void setSala(Room room) { this.room = room; }
+    public Room getRoom() { return room; }
+    public void setRoom(Room room) { this.room = room; }
 
     public LocalDateTime getStartDate() { return startDate; }
     public void setStartDate(LocalDateTime startDate) { this.startDate = startDate; }

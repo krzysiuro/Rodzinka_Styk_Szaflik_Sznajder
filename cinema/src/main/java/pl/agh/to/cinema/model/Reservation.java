@@ -41,11 +41,11 @@ public class Reservation {
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
-    public User getUzytkownik() { return user; }
-    public void setUzytkownik(User user) { this.user = user; }
+    public User getUser() { return user; }
+    public void setUser(User user) { this.user = user; }
 
-    public Seance getSeans() { return seance; }
-    public void setSeans(Seance seance) { this.seance = seance; }
+    public Seance getSeance() { return seance; }
+    public void setSeance(Seance seance) { this.seance = seance; }
 
     public LocalDateTime getDateOfReservation() { return dateOfReservation; }
     public void setDateOfReservation(LocalDateTime dateOfReservation) { this.dateOfReservation = dateOfReservation; }

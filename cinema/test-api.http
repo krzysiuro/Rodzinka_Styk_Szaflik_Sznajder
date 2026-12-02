@@ -1,0 +1,83 @@
+### 1. Rejestracja nowego użytkownika (CLIENT)
+POST http://localhost:8080/users/register
+Content-Type: application/json
+
+{
+  "name": "Jan",
+  "surname": "Kowalski",
+  "login": "jankowalski",
+  "email": "jan@example.com",
+  "password": "StrongPassword123!",
+  "dateOfBirth": "2000-05-15"
+}
+
+> {%
+    client.global.set("user_id", response.body.id);
+%}
+
+### 2. Logowanie jako ADMIN
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "login": "admin",
+  "password": "Admin123!"
+}
+
+> {%
+    client.global.set("admin_token", response.body.token);
+%}
+
+### 3. Logowanie jako zwykły CLIENT
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "login": "jankowalski",
+  "password": "StrongPassword123!"
+}
+
+> {%
+    client.global.set("client_token", response.body.token);
+%}
+
+### 4. Próba pobrania listy wszystkich użytkowników jako CLIENT (403 Forbidden)
+GET http://localhost:8080/users
+Authorization: Bearer {{client_token}}
+
+### 5. Pobranie konkretnego użytkownika po ID jako ADMIN (200 OK)
+GET http://localhost:8080/users/{{user_id}}
+Authorization: Bearer {{admin_token}}
+
+### 6. Edycja danych użytkownika
+PUT http://localhost:8080/users/{{user_id}}
+Authorization: Bearer {{admin_token}}
+Content-Type: application/json
+
+{
+  "name": "Janusz",
+  "surname": "Kowalski-Nowak",
+  "email": "jan.nowak@example.com",
+  "dateOfBirth": "2000-05-15"
+}
+
+### 7. Zmiana roli użytkownika na WORKER przez ADMINA
+PATCH http://localhost:8080/users/{{user_id}}/role
+Authorization: Bearer {{admin_token}}
+Content-Type: application/json
+
+{
+  "role": "WORKER"
+}
+
+### 8. Sprawdzenie czy stary token klienta stracił ważność po zmianie roli (401 Unauthorized)
+GET http://localhost:8080/users/{{user_id}}
+Authorization: Bearer {{client_token}}
+
+### 9. Usunięcie użytkownika przez ADMINA (200 OK)
+DELETE http://localhost:8080/users/{{user_id}}
+Authorization: Bearer {{admin_token}}
+
+### 10. Weryfikacja, że użytkownik został usunięty (404 Not Found)
+GET http://localhost:8080/users/{{user_id}}
+Authorization: Bearer {{admin_token}}

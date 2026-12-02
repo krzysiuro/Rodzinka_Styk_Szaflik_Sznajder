@@ -35,12 +35,18 @@ public class UserAuthorizationService {
     }
 
     public boolean canRead(Authentication authentication, Long userId) {
+        if (hasRole(authentication, Roles.ADMIN)) {
+            return true;
+        }
         return userRepository.findById(userId)
                 .map(user -> canReadUser(authentication, user))
                 .orElse(false);
     }
 
     public boolean canReadByLogin(Authentication authentication, String login) {
+        if (hasRole(authentication, Roles.ADMIN)) {
+            return true;
+        }
         return userRepository.findByLogin(login)
                 .map(user -> canReadUser(authentication, user))
                 .orElse(false);

@@ -11,6 +11,7 @@
 5. [Model obiektowy i warstwa dostępu do danych](#model-obiektowy-i-warstwa-dostępu-do-danych)
 6. [Autentykacja, autoryzacja i bezpieczeństwo](#autentykacja-autoryzacja-i-bezpieczeństwo)
 7. [Logika biznesowa i dokumentacja REST API](#logika-biznesowa-i-dokumentacja-rest-api)
+8. [Testowanie API](#testowanie-api)
 
 ---
 
@@ -353,3 +354,16 @@ Moduł bezpieczeństwa zaimplementowano w pakiecie `pl.agh.to.cinema.security`:
 | **Delete** | `DELETE` | `/users/{id}` | `ADMIN`, `MANAGER`*, Właściciel (`CLIENT`) | `@PathVariable long id` | Usunięcie użytkownika o podanym ID |
 
 *\* `MANAGER` posiada uprawnienia odczytu dla ról `WORKER` i `CLIENT`, natomiast uprawnienia modyfikacji i usuwania wyłącznie dla roli `WORKER`.*
+
+---
+
+## Testowanie API
+
+W celu weryfikacji poprawności działania warstwy REST API, autentykacji JWT oraz kontroli uprawnień przygotowano zestaw scenariuszy testowych dla wbudowanego klienta HTTP w IntelliJ IDEA (`test-api.http`).
+
+Zestaw obejmuje pełny cykl życia użytkownika i zabezpieczeń:
+* rejestrację nowego konta z domyślną rolą `CLIENT` (`POST /users/register`),
+* logowanie użytkownika i administratora wraz z automatycznym przechwyceniem tokena JWT (`POST /auth/login`),
+* odczyt listy użytkowników i weryfikację blokady dostępu bez tokena (`401 Unauthorized`) oraz dla roli bez uprawnień (`403 Forbidden`),
+* odczyt, edycję danych (`PUT /users/{id}`) oraz zmianę roli przez administratora (`PATCH /users/{id}/role`) wraz z unieważnieniem dotychczasowego tokena (`securityStamp`),
+* usunięcie konta użytkownika (`DELETE /users/{id}`) i weryfikację jego braku w bazie (`404 Not Found`).

@@ -1,0 +1,28 @@
+# System macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Edytory i IDE
+.vscode/
+.idea/
+*.swp
+
+# Zmienne środowiskowe (hasła, klucze API)
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Node.js / Frontend
+node_modules/
+dist/
+build/
+
+# Logi
+*.log

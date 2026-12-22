@@ -8,7 +8,7 @@ import pl.agh.to.cinema.dto.RoomRequest;
 import pl.agh.to.cinema.dto.RoomResponse;
 import pl.agh.to.cinema.model.Room;
 import pl.agh.to.cinema.repository.RoomRepository;
-import pl.agh.to.cinema.repository.SeanceRepository;
+import pl.agh.to.cinema.repository.SeanseRepository;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -17,9 +17,9 @@ import java.util.List;
 public class RoomService {
 
     private final RoomRepository roomRepository;
-    private final SeanceRepository seanceRepository;
+    private final SeanseRepository seanceRepository;
 
-    public RoomService(RoomRepository roomRepository, SeanceRepository seanceRepository) {
+    public RoomService(RoomRepository roomRepository, SeanseRepository seanceRepository) {
         this.roomRepository = roomRepository;
         this.seanceRepository = seanceRepository;
     }

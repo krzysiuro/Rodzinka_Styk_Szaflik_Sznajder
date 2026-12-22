@@ -60,7 +60,10 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/users/register").permitAll()
                         .requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
                         .requestMatchers("/h2-console/**").permitAll()
-                        .anyRequest().authenticated()
+                                .requestMatchers(HttpMethod.GET, "/rooms/**", "/films/**", "/film-categories/**", "/seances/**").permitAll() // publiczny odczyt
+                                .requestMatchers("/rooms/**", "/films/**", "/film-categories/**", "/seances/**").hasAnyRole("ADMIN", "MANAGER")
+                                .requestMatchers("/reports/**").hasAnyRole("ADMIN", "MANAGER") // statystyki kina
+                                .anyRequest().authenticated()
                 )
                 .oauth2ResourceServer(oauth2 -> oauth2
                         .jwt(jwt -> jwt

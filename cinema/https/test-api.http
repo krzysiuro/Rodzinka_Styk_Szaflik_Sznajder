@@ -80,3 +80,5 @@ Authorization: Bearer {{admin_token}}
 ### 10. Weryfikacja, że użytkownik został usunięty (404 Not Found)
 GET http://localhost:8080/users/{{user_id}}
 Authorization: Bearer {{admin_token}}
+
+

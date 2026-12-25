@@ -60,11 +60,25 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/users/register").permitAll()
                         .requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
                         .requestMatchers("/h2-console/**").permitAll()
-                                .requestMatchers(HttpMethod.GET, "/rooms/**", "/films/**", "/film-categories/**", "/seances/**").permitAll() // publiczny odczyt
-                                .requestMatchers("/rooms/**", "/films/**", "/film-categories/**", "/seances/**").hasAnyRole("ADMIN", "MANAGER")
-                                .requestMatchers("/reports/**").hasAnyRole("ADMIN", "MANAGER") // statystyki kina
-                                .anyRequest().authenticated()
+
+                        // użytkownicy 
+                        .requestMatchers(HttpMethod.GET, "/users").hasAnyRole("ADMIN", "MANAGER")
+                        .requestMatchers(HttpMethod.GET, "/users/login", "/users/{id}").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/users").hasAnyRole("ADMIN", "MANAGER")
+                        .requestMatchers(HttpMethod.PATCH, "/users/*/role").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/users/{id}").authenticated()
+                        .requestMatchers(HttpMethod.DELETE, "/users/{id}").authenticated()
+
+                        // repertuar, sale, filmy i seanse
+                        .requestMatchers(HttpMethod.GET, "/rooms/**", "/films/**", "/film-categories/**", "/seances/**").permitAll()
+                        .requestMatchers("/rooms/**", "/films/**", "/film-categories/**", "/seances/**").hasAnyRole("ADMIN", "MANAGER")
+
+                        // raporty i statystyki kina
+                        .requestMatchers("/reports/**").hasAnyRole("ADMIN", "MANAGER")
+
+                        .anyRequest().authenticated()
                 )
+
                 .oauth2ResourceServer(oauth2 -> oauth2
                         .jwt(jwt -> jwt
                                 .jwtAuthenticationConverter(

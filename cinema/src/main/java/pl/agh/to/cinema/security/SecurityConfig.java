@@ -61,7 +61,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
                         .requestMatchers("/h2-console/**").permitAll()
 
-                        // użytkownicy 
+                        // użytkownicy
                         .requestMatchers(HttpMethod.GET, "/users").hasAnyRole("ADMIN", "MANAGER")
                         .requestMatchers(HttpMethod.GET, "/users/login", "/users/{id}").authenticated()
                         .requestMatchers(HttpMethod.POST, "/users").hasAnyRole("ADMIN", "MANAGER")

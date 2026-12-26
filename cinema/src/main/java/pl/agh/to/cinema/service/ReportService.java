@@ -37,17 +37,21 @@ public class ReportService {
         long totalClients = userRepository.countByRoles(Roles.CLIENT);
         long totalReservations = reservationRepository.count();
         long upcomingSeances = seanseRepository.countByStartDateAfter(LocalDateTime.now());
-        
+
+        // zamiana z daty -> data,czas
+        // start - 00.00, koniec - 23.59
+        LocalDateTime fromDateTime = (start != null) ? start.atStartOfDay() : null;
+        LocalDateTime toDateTime = (end != null) ? end.atTime(LocalTime.MAX) : null;
         
         return new CinemaStatsResponse(totalFilms,
                 totalRooms,
                 totalClients,
                 totalReservations,
                 upcomingSeances,
-                calculateCancellationRate(start, end),
-                calculateTotalRevenue(start, end),
-                calculateTotalGuests(start, end),
-                getRevenueAndGuestsByPeriod(start, end, groupBy),
+                calculateCancellationRate(fromDateTime, toDateTime),
+                calculateTotalRevenue(fromDateTime, toDateTime),
+                calculateTotalGuests(fromDateTime, toDateTime),
+                reservationRepository.getRevenueAndGuestsByPeriod(fromDateTime, toDateTime, groupBy),
                 getTopFilms(start, end),
                 getTopGenres(start, end),
                 getRoomOccupancy(start, end),
@@ -56,12 +60,7 @@ public class ReportService {
     }
 
 
-    private double calculateCancellationRate(LocalDate start, LocalDate end) {
-        // zamiana z daty -> data,czas
-        // start - 00.00, koniec - 23.59
-        LocalDateTime fromDateTime = (start != null) ? start.atStartOfDay() : null;
-        LocalDateTime toDateTime = (end != null) ? end.atTime(LocalTime.MAX) : null;
-
+    private double calculateCancellationRate(LocalDateTime fromDateTime, LocalDateTime toDateTime) {
         long total = reservationRepository.countAllInPeriod(fromDateTime, toDateTime);
 
         if (total == 0) {
@@ -72,16 +71,22 @@ public class ReportService {
         return (double) cancelled / total * 100.0;
     }
 
-    private BigDecimal calculateTotalRevenue(LocalDate start, LocalDate end) {
-        return BigDecimal.ZERO;
+    private BigDecimal calculateTotalRevenue(LocalDateTime fromDateTime, LocalDateTime toDateTime) {
+        BigDecimal total = BigDecimal.ZERO;
+        for (ReservationRepository.PeriodStatsView p : reservationRepository
+                .getRevenueAndGuestsByPeriod(fromDateTime, toDateTime,"YEAR")) {
+            total = total.add(p.getRevenue());
+        }
+        return total;
     }
 
-    private long calculateTotalGuests(LocalDate start, LocalDate end) {
-        return 0L;
-    }
-
-    private List<CinemaStatsResponse.PeriodStats> getRevenueAndGuestsByPeriod( LocalDate start, LocalDate end, String groupBy) {
-        return List.of();
+    private long calculateTotalGuests(LocalDateTime fromDateTime, LocalDateTime toDateTime) {
+        long total = 0L;
+        for (ReservationRepository.PeriodStatsView p : reservationRepository
+                .getRevenueAndGuestsByPeriod(fromDateTime, toDateTime,"YEAR")) {
+            total += p.getGuestCount();
+        }
+        return total;
     }
 
     private List<CinemaStatsResponse.FilmStats> getTopFilms(LocalDate start, LocalDate end) {

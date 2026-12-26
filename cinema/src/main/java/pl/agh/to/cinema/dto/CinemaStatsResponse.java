@@ -1,5 +1,7 @@
 package pl.agh.to.cinema.dto;
 
+import pl.agh.to.cinema.repository.ReservationRepository;
+
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -13,7 +15,7 @@ public record CinemaStatsResponse(
 
         BigDecimal totalRevenue,
         long totalGuests,
-        List<PeriodStats> revenueAndGuestsByPeriod,
+        List<ReservationRepository.PeriodStatsView> revenueAndGuestsByPeriod,
 
         List<FilmStats> topFilms,
         List<GenreStats> topGenres,

@@ -13,13 +13,11 @@ import pl.agh.to.cinema.model.Room;
 import pl.agh.to.cinema.repository.RoomRepository;
 import pl.agh.to.cinema.repository.SeanseRepository;
 
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -140,20 +138,18 @@ class RoomServiceTest {
     }
 
     @Test
-    void deleteRoom_shouldDeleteWhenNoUpcomingSeances() {
+    void deleteRoom_shouldDeleteWhenNoAssignedSeances() {
         when(roomRepository.existsById(1L)).thenReturn(true);
-        when(seanceRepository.existsByRoomIdAndStartDateAfter(eq(1L), any(LocalDateTime.class)))
-                .thenReturn(false);
+        when(seanceRepository.existsByRoomId(1L)).thenReturn(false);
 
         assertDoesNotThrow(() -> roomService.deleteRoom(1L));
         verify(roomRepository).deleteById(1L);
     }
 
     @Test
-    void deleteRoom_shouldThrowConflictWhenUpcomingSeancesExist() {
+    void deleteRoom_shouldThrowConflictWhenAssignedSeancesExist() {
         when(roomRepository.existsById(1L)).thenReturn(true);
-        when(seanceRepository.existsByRoomIdAndStartDateAfter(eq(1L), any(LocalDateTime.class)))
-                .thenReturn(true);
+        when(seanceRepository.existsByRoomId(1L)).thenReturn(true);
 
         ResponseStatusException ex = assertThrows(
                 ResponseStatusException.class,

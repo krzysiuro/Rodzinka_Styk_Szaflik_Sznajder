@@ -1,5 +1,7 @@
 package pl.agh.to.cinema.service;
 
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pl.agh.to.cinema.dto.CinemaStatsResponse;
@@ -21,6 +23,7 @@ public class ReportService {
     private final SeanseRepository seanseRepository;
     private final UserRepository userRepository;
     private final ReservationRepository reservationRepository;
+    private static final Pageable topTen = PageRequest.of(0, 10);
 
     public ReportService(RoomRepository roomRepository, FilmRepository filmRepository, SeanseRepository seanseRepository, UserRepository userRepository, ReservationRepository reservationRepository) {
         this.roomRepository = roomRepository;
@@ -52,11 +55,12 @@ public class ReportService {
                 calculateTotalRevenue(fromDateTime, toDateTime),
                 calculateTotalGuests(fromDateTime, toDateTime),
                 reservationRepository.getRevenueAndGuestsByPeriod(fromDateTime, toDateTime, groupBy),
-                getTopFilms(start, end),
-                getTopGenres(start, end),
+                reservationRepository.getTopFilms(fromDateTime, toDateTime, topTen),
+                reservationRepository.getTopGenres(fromDateTime, toDateTime),
                 getRoomOccupancy(start, end),
-                getPopularHours(start, end),
-                getTopRatedFilms(start, end));
+                reservationRepository.getPopularHours(fromDateTime, toDateTime),
+                reservationRepository.getTopRatedFilms(topTen)
+        );
     }
 
 
@@ -89,23 +93,8 @@ public class ReportService {
         return total;
     }
 
-    private List<CinemaStatsResponse.FilmStats> getTopFilms(LocalDate start, LocalDate end) {
-        return List.of();
-    }
-
-    private List<CinemaStatsResponse.GenreStats> getTopGenres(LocalDate start, LocalDate end) {
-        return List.of();
-    }
-
     private List<CinemaStatsResponse.RoomOccupancy> getRoomOccupancy(LocalDate start, LocalDate end) {
         return List.of();
     }
 
-    private List<CinemaStatsResponse.PeakHour> getPopularHours(LocalDate start, LocalDate end) {
-        return List.of();
-    }
-
-    private List<CinemaStatsResponse.FilmStats> getTopRatedFilms(LocalDate start, LocalDate end) {
-        return List.of();
-    }
 }

@@ -1,0 +1,23 @@
+### 1. Logowanie jako ADMIN
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "login": "admin",
+  "password": "Admin123!"
+}
+
+> {%
+    client.global.set("admin_token", response.body.token);
+%}
+
+### 2. Sprawdzenie raportu (bez filtrów dat)
+GET http://localhost:8080/reports/stats
+Authorization: Bearer {{admin_token}}
+
+### 3. Sprawdzenie raportu z zakresem dat i grupowaniem
+GET http://localhost:8080/reports/stats?from=2026-01-01&to=2026-12-31&groupBy=MONTH
+Authorization: Bearer {{admin_token}}
+
+### 4. Test bez tokena (401 Unauthorized)
+GET http://localhost:8080/reports/stats

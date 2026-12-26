@@ -79,10 +79,10 @@ public class RoomService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Room not found");
         }
 
-        if (seanceRepository.existsByRoomIdAndStartDateAfter(id, LocalDateTime.now())) {
+        if (seanceRepository.existsByRoomId(id)) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
-                    "Cannot delete room with upcoming seances"
+                    "Cannot delete room with assigned seances"
             );
         }
 

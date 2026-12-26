@@ -43,8 +43,7 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
         FROM reservations r
         JOIN reservation_details d ON d.reservation_id = r.id
         WHERE r.status <> 'CANCELED' AND (:from IS NULL OR r.date_of_reservation >= :from) AND (:to IS NULL OR r.date_of_reservation <= :to)
-        GROUP BY period ORDER BY period
-    """, nativeQuery = true)
+        GROUP BY period ORDER BY period""", nativeQuery = true)
     List<PeriodStatsView> getRevenueAndGuestsByPeriod( @Param("from") LocalDateTime start, @Param("to") LocalDateTime end,
                                                                        @Param("groupBy") String groupBy);
 
@@ -61,8 +60,7 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
         FROM ReservationDetails d JOIN d.reservation r JOIN d.seance s JOIN s.film f
         WHERE r.status <> pl.agh.to.cinema.model.ReservationStatus.CANCELED 
             AND (:from IS NULL OR r.dateOfReservation >= :from) AND (:to IS NULL OR r.dateOfReservation <= :to)
-        GROUP BY f.id, f.title ORDER BY ticketsSold DESC
-""")
+        GROUP BY f.id, f.title ORDER BY ticketsSold DESC """)
     List<FilmStatsView> getTopFilms(
             @Param("from") LocalDateTime from, @Param("to") LocalDateTime to,
             Pageable pageable
@@ -77,8 +75,7 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
     @Query("""
         SELECT f.id AS filmId, f.title AS title, f.averageGrade AS rating FROM Film f
         WHERE f.averageGrade IS NOT NULL
-        ORDER BY f.averageGrade DESC
-""")
+        ORDER BY f.averageGrade DESC """)
     List<TopRatedFilmView> getTopRatedFilms(Pageable pageable);
 
 
@@ -95,8 +92,7 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
         JOIN d.reservation r JOIN d.seance s JOIN s.film f JOIN f.filmCategories c
         WHERE r.status <> pl.agh.to.cinema.model.ReservationStatus.CANCELED AND c.type = 'GENRE'
             AND (:from IS NULL OR r.dateOfReservation >= :from) AND (:to IS NULL OR r.dateOfReservation <= :to)
-        GROUP BY c.name ORDER BY ticketsSold DESC
-""")
+        GROUP BY c.name ORDER BY ticketsSold DESC """)
     List<GenreStatsView> getTopGenres(
             @Param("from") LocalDateTime from, @Param("to") LocalDateTime to
     );
@@ -112,9 +108,29 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
         LEFT JOIN ReservationDetails d ON d.seance = s
         LEFT JOIN d.reservation r ON r.status <> pl.agh.to.cinema.model.ReservationStatus.CANCELED
         WHERE (:from IS NULL OR s.startDate >= :from) AND (:to IS NULL OR s.startDate <= :to)
-        GROUP BY FUNCTION('HOUR', s.startDate) ORDER BY ticketsSold DESC
-""")
+        GROUP BY FUNCTION('HOUR', s.startDate) ORDER BY ticketsSold DESC """)
     List<PeakHourView> getPopularHours(
+            @Param("from") LocalDateTime from, @Param("to") LocalDateTime to
+    );
+
+    interface RoomOccupancyView {
+        Long getRoomId();
+        String getRoomName();
+        Integer getCapacity(); // albo long getCapacity() - zależnie od typu w Room
+        long getSeancesCount();
+        long getTicketsSold();
+    }
+
+    @Query("""
+        SELECT
+            rm.id AS roomId, rm.name AS roomName, (rm.numberOfRows * rm.numbersInARow)AS capacity, 
+                    COUNT(DISTINCT s.id) AS seancesCount, COUNT(CASE WHEN r.id IS NOT NULL THEN 1 END) AS ticketsSold
+        FROM Room rm LEFT JOIN Seance s 
+                ON s.room = rm AND (:from IS NULL OR s.startDate >= :from) AND (:to IS NULL OR s.startDate <= :to)
+        LEFT JOIN ReservationDetails d ON d.seance = s
+        LEFT JOIN d.reservation r ON r.status <> pl.agh.to.cinema.model.ReservationStatus.CANCELED
+        GROUP BY rm.id, rm.name, rm.numberOfRows, rm.numbersInARow ORDER BY ticketsSold DESC """)
+    List<RoomOccupancyView> getRoomOccupancy(
             @Param("from") LocalDateTime from, @Param("to") LocalDateTime to
     );
 

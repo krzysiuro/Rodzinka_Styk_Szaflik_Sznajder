@@ -57,7 +57,7 @@ public class ReportService {
                 reservationRepository.getRevenueAndGuestsByPeriod(fromDateTime, toDateTime, groupBy),
                 reservationRepository.getTopFilms(fromDateTime, toDateTime, topTen),
                 reservationRepository.getTopGenres(fromDateTime, toDateTime),
-                getRoomOccupancy(start, end),
+                getRoomOccupancy(fromDateTime, toDateTime),
                 reservationRepository.getPopularHours(fromDateTime, toDateTime),
                 reservationRepository.getTopRatedFilms(topTen)
         );
@@ -93,8 +93,21 @@ public class ReportService {
         return total;
     }
 
-    private List<CinemaStatsResponse.RoomOccupancy> getRoomOccupancy(LocalDate start, LocalDate end) {
-        return List.of();
+    private List<CinemaStatsResponse.RoomOccupancy> getRoomOccupancy(LocalDateTime start, LocalDateTime end) {
+        return reservationRepository.getRoomOccupancy(start, end).stream()
+                .map(row -> {
+                    long totalPossibleSeats = row.getSeancesCount() * row.getCapacity();
+                    double occupancyPercentage = (totalPossibleSeats == 0) ? 0.0 : (double) row.getTicketsSold() / totalPossibleSeats * 100.0;
+
+                    return new CinemaStatsResponse.RoomOccupancy(
+                            row.getRoomId(),
+                            row.getRoomName(),
+                            row.getSeancesCount(),
+                            row.getTicketsSold(),
+                            occupancyPercentage
+                    );
+                })
+                .toList();
     }
 
 }

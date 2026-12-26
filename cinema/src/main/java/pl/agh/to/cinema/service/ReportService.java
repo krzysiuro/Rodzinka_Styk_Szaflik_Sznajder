@@ -3,11 +3,14 @@ package pl.agh.to.cinema.service;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pl.agh.to.cinema.dto.CinemaStatsResponse;
+import pl.agh.to.cinema.model.Roles;
 import pl.agh.to.cinema.repository.*;
+import  pl.agh.to.cinema.model.ReservationStatus;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.List;
 
 @Service @Transactional(readOnly = true)
@@ -31,9 +34,9 @@ public class ReportService {
 
         long totalFilms = filmRepository.count();
         long totalRooms = roomRepository.count();
-        long totalClients = userRepository.count();
+        long totalClients = userRepository.countByRoles(Roles.CLIENT);
         long totalReservations = reservationRepository.count();
-        long upcomingSeances = countByStartDateAfter(LocalDateTime.now());
+        long upcomingSeances = seanseRepository.countByStartDateAfter(LocalDateTime.now());
         
         
         return new CinemaStatsResponse(totalFilms,
@@ -53,12 +56,20 @@ public class ReportService {
     }
 
 
-    private long countByStartDateAfter(LocalDateTime now) {
-        return 0L;
-    }
-
     private double calculateCancellationRate(LocalDate start, LocalDate end) {
-        return 0.0;
+        // zamiana z daty -> data,czas
+        // start - 00.00, koniec - 23.59
+        LocalDateTime fromDateTime = (start != null) ? start.atStartOfDay() : null;
+        LocalDateTime toDateTime = (end != null) ? end.atTime(LocalTime.MAX) : null;
+
+        long total = reservationRepository.countAllInPeriod(fromDateTime, toDateTime);
+
+        if (total == 0) {
+            return 0.0;
+        }
+
+        long cancelled = reservationRepository.countByStatusInPeriod(ReservationStatus.CANCELED, fromDateTime, toDateTime);
+        return (double) cancelled / total * 100.0;
     }
 
     private BigDecimal calculateTotalRevenue(LocalDate start, LocalDate end) {

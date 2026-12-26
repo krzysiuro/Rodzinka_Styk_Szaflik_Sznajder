@@ -40,7 +40,7 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
             END AS period,
             COALESCE(SUM(d.ticket_cost), 0) AS revenue,
             COUNT(d.id) AS guestCount
-        FROM reservations r
+        FROM reservation r
         JOIN reservation_details d ON d.reservation_id = r.id
         WHERE r.status <> 'CANCELED' AND (:from IS NULL OR r.date_of_reservation >= :from) AND (:to IS NULL OR r.date_of_reservation <= :to)
         GROUP BY period ORDER BY period""", nativeQuery = true)
@@ -116,7 +116,7 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
     interface RoomOccupancyView {
         Long getRoomId();
         String getRoomName();
-        Integer getCapacity(); // albo long getCapacity() - zależnie od typu w Room
+        long getCapacity();
         long getSeancesCount();
         long getTicketsSold();
     }

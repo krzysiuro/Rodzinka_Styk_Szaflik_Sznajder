@@ -6,4 +6,5 @@ import pl.agh.to.cinema.model.Seance;
 
 @Repository
 public interface SeanseRepository extends JpaRepository<Seance, Long> {
+    boolean existsByRoomId(Long roomId);
 }

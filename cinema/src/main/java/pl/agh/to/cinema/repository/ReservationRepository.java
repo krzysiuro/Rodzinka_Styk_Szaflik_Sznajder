@@ -104,7 +104,7 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
     }
 
     @Query("""
-        SELECT FUNCTION('HOUR', s.startDate) AS hour, COUNT(DISTINCT s.id) AS seancesCount, COUNT(d.id) AS ticketsSold FROM Seance s
+        SELECT FUNCTION('HOUR', s.startDate) AS hour, COUNT(DISTINCT s.id) AS seancesCount, COUNT(CASE WHEN r.id IS NOT NULL THEN 1 END) AS ticketsSold FROM Seance s
         LEFT JOIN ReservationDetails d ON d.seance = s
         LEFT JOIN d.reservation r ON r.status <> pl.agh.to.cinema.model.ReservationStatus.CANCELED
         WHERE (:from IS NULL OR s.startDate >= :from) AND (:to IS NULL OR s.startDate <= :to)

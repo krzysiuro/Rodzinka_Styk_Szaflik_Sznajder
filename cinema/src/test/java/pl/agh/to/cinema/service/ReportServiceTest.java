@@ -27,13 +27,17 @@ public class ReportServiceTest {
 
     @Mock
     private RoomRepository roomRepository;
-    @Mock private
+    @Mock
+    private
     FilmRepository filmRepository;
-    @Mock private
+    @Mock
+    private
     SeanseRepository seanseRepository;
-    @Mock private
+    @Mock
+    private
     UserRepository userRepository;
-    @Mock private
+    @Mock
+    private
     ReservationRepository reservationRepository;
 
     @InjectMocks

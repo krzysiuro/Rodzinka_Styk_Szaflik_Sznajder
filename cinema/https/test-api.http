@@ -3,10 +3,10 @@ POST http://localhost:8080/users/register
 Content-Type: application/json
 
 {
-  "name": "Jan",
+  "name": "Janusz",
   "surname": "Kowalski",
   "login": "jankowalski",
-  "email": "jan@example.com",
+  "email": "jan@gmail.com",
   "password": "StrongPassword123!",
   "dateOfBirth": "2000-05-15"
 }
@@ -55,10 +55,9 @@ Authorization: Bearer {{admin_token}}
 Content-Type: application/json
 
 {
-  "name": "Janusz",
-  "surname": "Kowalski-Nowak",
-  "email": "jan.nowak@example.com",
-  "dateOfBirth": "2000-05-15"
+  "login": "janusznowak",
+  "password": "NoweSilneHaslo123!"
+
 }
 
 ### 7. Zmiana roli użytkownika na WORKER przez ADMINA
@@ -81,3 +80,5 @@ Authorization: Bearer {{admin_token}}
 ### 10. Weryfikacja, że użytkownik został usunięty (404 Not Found)
 GET http://localhost:8080/users/{{user_id}}
 Authorization: Bearer {{admin_token}}
+
+

@@ -1,0 +1,75 @@
+@baseUrl = http://localhost:8080
+@adminLogin = admin
+@adminPassword = TwojHasloAdminaZEnv
+
+### 0. Logowanie jako ADMIN
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "login": "{{adminLogin}}",
+  "password": "{{adminPassword}}"
+}
+
+> {%
+    client.global.set("admin_token", response.body.token);
+%}
+
+### 1. Dodanie nowej sali (ADMIN/MANAGER) -> 201 Created
+POST {{baseUrl}}/rooms
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+{
+  "name": "Sala VIP Test",
+  "numberOfRows": 5,
+  "numbersInARow": 8,
+  "typeOfRoom": "VIP"
+}
+
+> {%
+    client.global.set("room_id", response.body.id);
+%}
+
+### 2. Próba dodania sali o tej samej nazwie -> 409 Conflict
+POST {{baseUrl}}/rooms
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+{
+  "name": "Sala VIP Test",
+  "numberOfRows": 6,
+  "numbersInARow": 10,
+  "typeOfRoom": "2D"
+}
+
+### 3. Pobranie wszystkich sal (publiczne) -> 200 OK
+GET {{baseUrl}}/rooms
+
+### 4. Filtrowanie sal po typie i pojemności -> 200 OK
+GET {{baseUrl}}/rooms?type=VIP&minCapacity=30&maxCapacity=50
+
+### 5. Pobranie konkretnej sali po ID -> 200 OK
+GET {{baseUrl}}/rooms/{{room_id}}
+
+### 6. Edycja sali (ADMIN/MANAGER) -> 200 OK
+PUT {{baseUrl}}/rooms/{{room_id}}
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+{
+  "name": "Sala VIP Test Premium",
+  "numberOfRows": 6,
+  "numbersInARow": 8,
+  "typeOfRoom": "VIP"
+}
+
+### 7. Próba usunięcia sali bez tokena -> 401 Unauthorized
+DELETE {{baseUrl}}/rooms/{{room_id}}
+
+### 8. Usunięcie sali (ADMIN/MANAGER) -> 204 No Content
+DELETE {{baseUrl}}/rooms/{{room_id}}
+Authorization: Bearer {{admin_token}}
+
+### 9. Weryfikacja po usunięciu -> 404 Not Found
+GET {{baseUrl}}/rooms/{{room_id}}

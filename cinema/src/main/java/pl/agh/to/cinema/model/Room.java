@@ -25,7 +25,7 @@ public class Room {
     private Integer numbersInARow;
 
     @Column(name = "type_of_room", nullable = false)
-    private String TypeOfRoom;
+    private String typeOfRoom;
 
     public Room() {}
 
@@ -42,6 +42,6 @@ public class Room {
     public Integer getNumbersInARow() { return numbersInARow; }
     public void setNumbersInARow(Integer numbersInARow) { this.numbersInARow = numbersInARow; }
 
-    public String getTypeOfRoom() { return TypeOfRoom; }
-    public void setTypeOfRoom(String typeOfRoom) { this.TypeOfRoom = typeOfRoom; }
+    public String getTypeOfRoom() { return typeOfRoom; }
+    public void setTypeOfRoom(String typeOfRoom) { this.typeOfRoom = typeOfRoom; }
 }

@@ -45,6 +45,17 @@ public class ReportService {
         // start - 00.00, koniec - 23.59
         LocalDateTime fromDateTime = (start != null) ? start.atStartOfDay() : null;
         LocalDateTime toDateTime = (end != null) ? end.atTime(LocalTime.MAX) : null;
+
+        List<ReservationRepository.PeriodStatsView> revenueAndGuestsByPeriod =
+                reservationRepository.getRevenueAndGuestsByPeriod(fromDateTime, toDateTime, groupBy);
+
+        BigDecimal totalRevenue = revenueAndGuestsByPeriod.stream()
+                .map(ReservationRepository.PeriodStatsView::getRevenue)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        long totalGuests = revenueAndGuestsByPeriod.stream()
+                .mapToLong(ReservationRepository.PeriodStatsView::getGuestCount)
+                .sum();
         
         return new CinemaStatsResponse(totalFilms,
                 totalRooms,
@@ -52,9 +63,9 @@ public class ReportService {
                 totalReservations,
                 upcomingSeances,
                 calculateCancellationRate(fromDateTime, toDateTime),
-                calculateTotalRevenue(fromDateTime, toDateTime),
-                calculateTotalGuests(fromDateTime, toDateTime),
-                reservationRepository.getRevenueAndGuestsByPeriod(fromDateTime, toDateTime, groupBy),
+                totalRevenue,
+                totalGuests,
+                revenueAndGuestsByPeriod,
                 reservationRepository.getTopFilms(fromDateTime, toDateTime, topTen),
                 reservationRepository.getTopGenres(fromDateTime, toDateTime),
                 getRoomOccupancy(fromDateTime, toDateTime),
@@ -75,23 +86,6 @@ public class ReportService {
         return (double) cancelled / total * 100.0;
     }
 
-    private BigDecimal calculateTotalRevenue(LocalDateTime fromDateTime, LocalDateTime toDateTime) {
-        BigDecimal total = BigDecimal.ZERO;
-        for (ReservationRepository.PeriodStatsView p : reservationRepository
-                .getRevenueAndGuestsByPeriod(fromDateTime, toDateTime,"YEAR")) {
-            total = total.add(p.getRevenue());
-        }
-        return total;
-    }
-
-    private long calculateTotalGuests(LocalDateTime fromDateTime, LocalDateTime toDateTime) {
-        long total = 0L;
-        for (ReservationRepository.PeriodStatsView p : reservationRepository
-                .getRevenueAndGuestsByPeriod(fromDateTime, toDateTime,"YEAR")) {
-            total += p.getGuestCount();
-        }
-        return total;
-    }
 
     private List<CinemaStatsResponse.RoomOccupancy> getRoomOccupancy(LocalDateTime start, LocalDateTime end) {
         return reservationRepository.getRoomOccupancy(start, end).stream()

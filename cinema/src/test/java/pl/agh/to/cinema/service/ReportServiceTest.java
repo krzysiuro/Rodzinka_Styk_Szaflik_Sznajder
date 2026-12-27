@@ -18,7 +18,6 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -94,7 +93,7 @@ public class ReportServiceTest {
         when(p2.getRevenue()).thenReturn(new BigDecimal("50.50"));
         when(p2.getGuestCount()).thenReturn(2L);
 
-        when(reservationRepository.getRevenueAndGuestsByPeriod(any(), any(), eq("YEAR")))
+        when(reservationRepository.getRevenueAndGuestsByPeriod(any(), any(), any()))
                 .thenReturn(List.of(p1, p2));
 
         CinemaStatsResponse result = reportService.getCinemaStats(null, null, "MONTH");

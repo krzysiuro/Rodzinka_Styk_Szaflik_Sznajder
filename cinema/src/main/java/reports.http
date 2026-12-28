@@ -21,3 +21,17 @@ Authorization: Bearer {{admin_token}}
 
 ### 4. Test bez tokena (401 Unauthorized)
 GET http://localhost:8080/reports/stats
+
+### 5. Tworzenie seansu
+POST http://localhost:8080/film
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+{
+  "title": "Interstellar",
+  "description": "Historia podróży przez kosmos w poszukiwaniu nowego domu dla ludzkości.",
+  "director": "Christopher Nolan",
+  "premierData": "2014-11-07",
+  "timeOfPlanMin": 169,
+  "averageGrade": 8.70
+}

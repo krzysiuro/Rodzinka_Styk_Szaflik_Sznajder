@@ -1,9 +1,7 @@
 package pl.agh.to.cinema.controller;
 
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 import pl.agh.to.cinema.model.Film;
 import pl.agh.to.cinema.repository.FilmRepository;
 
@@ -18,6 +16,7 @@ public class FilmController {
     }
 
     @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
     public Film addFilm(@RequestBody Film film){
         return filmRepository.save(film);
     }

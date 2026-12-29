@@ -6,5 +6,5 @@ import pl.agh.to.cinema.model.FilmGrade;
 
 @Repository
 public interface FilmGradeRepository extends JpaRepository<FilmGrade, Long> {
-    void deleteById(Long filmId);
+    void deleteByFilmId(Long filmId);
 }

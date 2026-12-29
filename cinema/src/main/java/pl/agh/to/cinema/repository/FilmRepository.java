@@ -6,4 +6,6 @@ import pl.agh.to.cinema.model.Film;
 
 @Repository
 public interface FilmRepository extends JpaRepository<Film, Long> {
+
+    boolean existsById(Long id);
 }

@@ -35,3 +35,24 @@ Authorization: Bearer {{admin_token}}
   "timeOfPlanMin": 169,
   "averageGrade": 8.70
 }
+
+### 6. Usuwanie seansu
+DELETE http://localhost:8080/film/1
+Authorization: Bearer {{admin_token}}
+
+### 7. Dodawanie seansu
+POST http://localhost:8080/seances
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+{
+  "film": {
+    "id" : 1
+  },
+  "room": {
+    "id": 1
+  },
+  "startDate": "2026-12-29T18:00:00",
+  "ticketCost": 25.00,
+  "maxTicketReservation": 5
+}

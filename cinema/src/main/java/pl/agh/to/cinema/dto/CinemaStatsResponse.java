@@ -1,0 +1,27 @@
+package pl.agh.to.cinema.dto;
+
+import pl.agh.to.cinema.repository.ReservationRepository;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+public record CinemaStatsResponse(
+        long totalFilms,
+        long totalRooms,
+        long totalClients,
+        long totalReservations,
+        long upcomingSeances,
+        double cancellationRate,
+
+        BigDecimal totalRevenue,
+        long totalGuests,
+        List<ReservationRepository.PeriodStatsView> revenueAndGuestsByPeriod,
+
+        List<ReservationRepository.FilmStatsView> topFilms,
+        List<ReservationRepository.GenreStatsView> topGenres,
+        List<RoomOccupancy> roomOccupancy,
+        List<ReservationRepository.PeakHourView> popularHours,
+        List<ReservationRepository.TopRatedFilmView> topRatedFilms
+) {
+    public record RoomOccupancy(Long roomId, String roomName, long seancesCount, long ticketsSold, double occupancyPercentage) {}
+}

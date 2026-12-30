@@ -1,0 +1,102 @@
+@baseUrl = http://localhost:8080
+@adminLogin = admin
+@adminPassword = TwojPasswordAdminaZEnv
+
+### Logowanie administratora
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "login": "{{adminLogin}}",
+  "password": "{{adminPassword}}"
+}
+
+> {%
+    client.global.set("admin_token", response.body.token);
+%}
+
+### Lista kategorii
+GET {{baseUrl}}/film-categories
+
+### Dodanie kategorii
+POST {{baseUrl}}/film-categories
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+{
+  "type": "GENRE",
+  "name": "Test Genre"
+}
+
+> {%
+    client.global.set("category_id", response.body.id);
+%}
+
+### Dodanie filmu
+POST {{baseUrl}}/films
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+{
+  "title": "Test Film",
+  "description": "Test description",
+  "director": "Jan Kowalski",
+  "premiereDate": "2027-01-15",
+  "durationMinutes": 120,
+  "categoryIds": [{{category_id}}]
+}
+
+> {%
+    client.global.set("film_id", response.body.id);
+%}
+
+### Lista filmów
+GET {{baseUrl}}/films
+
+### Szczegóły filmu
+GET {{baseUrl}}/films/{{film_id}}
+
+### Edycja filmu
+PUT {{baseUrl}}/films/{{film_id}}
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+{
+  "title": "Updated Test Film",
+  "description": "Updated description",
+  "director": "Jan Kowalski",
+  "premiereDate": "2027-02-15",
+  "durationMinutes": 140,
+  "categoryIds": [{{category_id}}]
+}
+
+### Filtrowanie po tytule
+GET {{baseUrl}}/films?title=Diuna
+
+### Filtrowanie według kategorii i oceny
+GET {{baseUrl}}/films?categoryId=1&minAverageGrade=7
+
+### Filtrowanie według czasu trwania
+GET {{baseUrl}}/films?minDuration=90&maxDuration=120
+
+### Filtrowanie według daty premiery
+GET {{baseUrl}}/films?premiereFrom=2018-01-01&premiereTo=2018-12-31
+
+### Wybór 20 najwyżej ocenianych filmów
+GET {{baseUrl}}/films?limit=20&sortBy=averageGrade&direction=desc
+
+### Próba usunięcia przypisanej kategorii (409)
+DELETE {{baseUrl}}/film-categories/{{category_id}}
+Authorization: Bearer {{admin_token}}
+
+### Usunięcie filmu testowego (204)
+DELETE {{baseUrl}}/films/{{film_id}}
+Authorization: Bearer {{admin_token}}
+
+### Usunięcie kategorii testowej (204)
+DELETE {{baseUrl}}/film-categories/{{category_id}}
+Authorization: Bearer {{admin_token}}
+
+### Próba usunięcia filmu z seansami (409)
+DELETE {{baseUrl}}/films/1
+Authorization: Bearer {{admin_token}}

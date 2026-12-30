@@ -9,6 +9,7 @@ import pl.agh.to.cinema.model.Seance;
 import pl.agh.to.cinema.repository.FilmRepository;
 import pl.agh.to.cinema.repository.SeanseRepository;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -73,5 +74,38 @@ public class SeanceService {
         checkCollision(existingSeance);
 
         return seanseRepository.save(existingSeance);
+    }
+
+    public List<Seance> getSeances(
+            LocalDate date,
+            LocalDate from,
+            LocalDate to,
+            Long filmId,
+            Long roomId
+    ){
+        // the query is either for a single day, or multiple days
+        if ((null != date) && (null != from || null != to)){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Nie można łączyć date z from i to");
+        }
+        LocalDateTime fromDate = null;
+        LocalDateTime toDate = null;
+        if(null != date){
+            fromDate = date.atStartOfDay();
+            toDate = date.plusDays(1).atStartOfDay();
+        } else {
+            if (null != from && null != to && from.isAfter(to)){
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Data początkowa nie może być późniejsza od końcowej");
+            }
+
+            if (null != from){
+                fromDate = from.atStartOfDay();
+            }
+
+            if (null != to){
+                toDate = to.atStartOfDay();
+            }
+        }
+
+        return seanseRepository.searchSeance(fromDate, toDate, filmId, roomId);
     }
 }

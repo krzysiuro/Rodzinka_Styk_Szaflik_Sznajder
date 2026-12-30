@@ -56,3 +56,27 @@ Authorization: Bearer {{admin_token}}
   "ticketCost": 25.00,
   "maxTicketReservation": 5
 }
+
+### 8. Przeglądanie seansów
+GET http://localhost:8080/seances
+Authorization: Bearer {{admin_token}}
+
+### 9. Przeglądanie seansów danego dnia
+GET http://localhost:8080/seances?date=2026-12-30
+Authorization: Bearer {{admin_token}}
+
+### 10. Przeglądanie seansów zakres dat
+GET http://localhost:8080/seances?date=2026-12-30&to=2027-12-30
+Authorization: Bearer {{admin_token}}
+
+### 11. Przeglądanie seansów danego filmu
+GET http://localhost:8080/seances?filmId=1
+Authorization: Bearer {{admin_token}}
+
+### 12. Przeglądanie seansów w danej sali
+GET http://localhost:8080/seances?roomId=1
+Authorization: Bearer {{admin_token}}
+
+### 13. Przeglądanie seansów wszystkie filty jednocześnie
+GET http://localhost:8080/seances?date=2026-12-30&to=2027-12-30&filmId=1&roomId=1
+Authorization: Bearer {{admin_token}}

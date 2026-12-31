@@ -1,6 +1,7 @@
 package pl.agh.to.cinema.controller;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import pl.agh.to.cinema.model.Seance;
 import pl.agh.to.cinema.service.SeanceService;
@@ -20,11 +21,13 @@ public class SeanceController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
     public Seance addSeance(@RequestBody Seance seance){
         return seanceService.addSeance(seance);
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
     public Seance updateSeance(@PathVariable Long id, @RequestBody Seance seance){
         return seanceService.updateSeance(id,seance);
     }

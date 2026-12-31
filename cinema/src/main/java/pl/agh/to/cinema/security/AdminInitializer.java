@@ -2,13 +2,14 @@ package pl.agh.to.cinema.security;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import pl.agh.to.cinema.model.Roles;
 import pl.agh.to.cinema.model.User;
 import pl.agh.to.cinema.repository.UserRepository;
 import pl.agh.to.cinema.service.UserService;
 
-@Component
+@Component @Order(1)
 public class AdminInitializer implements CommandLineRunner {
 
     private final UserRepository userRepository;

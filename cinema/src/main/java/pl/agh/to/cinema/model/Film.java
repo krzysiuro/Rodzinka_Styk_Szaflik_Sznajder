@@ -30,7 +30,7 @@ public class Film {
     @Column(name = "time_of_play_min", nullable = false)
     private Integer timeOfPlanMin;
 
-    @Column(name = "average_grade", precision = 3, scale = 2)
+    @Column(name = "average_grade", precision = 4, scale = 2)
     private BigDecimal averageGrade;
 
     @ManyToMany

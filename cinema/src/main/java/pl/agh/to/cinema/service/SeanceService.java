@@ -102,7 +102,7 @@ public class SeanceService {
             }
 
             if (null != to){
-                toDate = to.atStartOfDay();
+                toDate = to.plusDays(1).atStartOfDay();
             }
         }
 

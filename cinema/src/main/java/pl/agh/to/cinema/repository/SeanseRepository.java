@@ -25,7 +25,7 @@ public interface SeanseRepository extends JpaRepository<Seance, Long> {
     @Query("""
         select s from Seance s
         where (:fromDate is null or s.startDate >= :fromDate)
-        and (:todateExclusive is null or s.startDate <= :toDateExclusive)
+        and (:toDateExclusive is null or s.startDate < :toDateExclusive)
         and (:filmId is null or s.film.id = :filmId)
         and (:roomId is null or s.room.id = :roomId)
     """)

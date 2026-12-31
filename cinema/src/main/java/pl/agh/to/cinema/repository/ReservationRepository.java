@@ -134,4 +134,6 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
             @Param("from") LocalDateTime from, @Param("to") LocalDateTime to
     );
 
+    boolean existsBySeance_Film_Id(Long filmId);
+
 }
